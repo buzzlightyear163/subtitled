@@ -1,5 +1,6 @@
 // GET /api/deck — today's deck: radar hits first, then the biggest Chinese coins on four.meme by 24h volume.
 const L = require("./_lib");
+const V = require("./_verified.js");
 
 module.exports = async (req, res) => {
   try {
@@ -26,12 +27,20 @@ module.exports = async (req, res) => {
     const fresh = await L.dsTokens(coins.map(c => c.ca));
     for (const f of fresh) { const c = coins.find(x => x.ca === f.ca); if (c) Object.assign(c, { mcap: f.mcap || c.mcap, vol24: f.vol24 || c.vol24, ch24: f.ch24, url: c.url || f.url, created: c.created || f.created, src: c.src || f.src }); }
     const cards = await Promise.all(coins.map(c => L.buildCard(req, c, { radar, words: radar.words }).catch(() => null)));
+    let good = cards.filter(c => c && !c.pending);
+    // 4) if the AI could not read enough coins, fill up with hand-checked coins, biggest volume first
+    if (good.length < 10) {
+      const have = new Set(good.map(c => c.ca));
+      const extra = (await L.dsTokens(Object.keys(V.byCA).filter(ca => !have.has(ca)))).filter(c => (c.mcap || 0) >= 10000).sort((a, b) => (b.vol24 || 0) - (a.vol24 || 0)).slice(0, 10 - good.length);
+      const more = await Promise.all(extra.map(c => L.buildCard(req, c, { radar, words: radar.words }).catch(() => null)));
+      good = good.concat(more.filter(c => c && !c.pending));
+    }
     const first = hits[0];
     L.send(res, 200, {
       at: L.now(),
       kick: first ? { rank: first.rank, ch24: first.hit.ch24, symbol: first.hit.symbol } : null,
       // a card without a subtitle never goes in the deck
-      cards: cards.filter(c => c && !c.pending).slice(0, 10),
+      cards: good.slice(0, 10),
       errors: radar.errors
     }, 600);
   } catch (e) {
