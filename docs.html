@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs · SUBTITLED</title>
+<meta name="description" content="How SUBTITLED reads Chinese memecoins on BNB Chain: the China radar, what every card shows, original or copy, verified or AI read, receipts, the token, FAQ and risks.">
+<meta property="og:image" content="/grafik/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect x=%271.5%27 y=%273.5%27 width=%2721%27 height=%2717%27 rx=%273.6%27 fill=%27%232B36F0%27/%3E%3Crect x=%2715.4%27 y=%276.2%27 width=%274%27 height=%274%27 rx=%27.8%27 fill=%27%23F1ECE2%27/%3E%3Crect x=%274.6%27 y=%2712.4%27 width=%2714.8%27 height=%272.3%27 rx=%271.15%27 fill=%27%23F1ECE2%27/%3E%3Crect x=%277.4%27 y=%2716%27 width=%279.2%27 height=%272.3%27 rx=%271.15%27 fill=%27%23F1ECE2%27 opacity=%27.55%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=Spline+Sans+Mono:wght@400;500&family=Unbounded:wght@600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"u-head";src:url("/fonts/unbounded.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"u-body";src:url("/fonts/hanken-grotesk.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"u-mono";src:url("/fonts/spline-sans-mono.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--bg:#F1ECE2;--panel:#FAF7F0;--panel-2:#E9E2D4;--line:#D8CEBD;--line-2:#C2B49D;--ink:#100E0B;--ink-2:#3B352C;--ink-3:#6E6556;--accent:#2B36F0;--head:"u-head","Unbounded",system-ui,sans-serif;--sans:"u-body","Hanken Grotesk",system-ui,sans-serif;--mono:"u-mono","Spline Sans Mono",ui-monospace,monospace;--han:"Noto Serif SC","Noto Serif CJK SC",serif}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(16px,3.2vw,32px)}
+.top{position:sticky;top:0;z-index:40;background:rgba(241,236,226,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.nav{display:flex;align-items:center;gap:20px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:600;font-size:16px;letter-spacing:.08em;text-decoration:none}
+.brand svg{width:24px;height:24px}
+.nav a.back{margin-left:auto;font-size:14px;color:var(--ink-2);text-decoration:none}
+.btn{display:inline-flex;align-items:center;height:34px;padding:0 12px;border-radius:10px;background:var(--accent);color:#fff;font-size:13px;font-weight:500;text-decoration:none}
+.lay{display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;padding:48px 0 96px}
+.toc{position:sticky;top:84px;align-self:start;display:flex;flex-direction:column;gap:2px}
+.toc a{padding:7px 10px;border-radius:8px;font-size:14px;color:var(--ink-2);text-decoration:none}
+.toc a:hover{background:var(--panel-2);color:var(--ink)}
+article{max-width:46rem}
+h1{font-family:var(--head);font-weight:600;letter-spacing:-.035em;font-size:clamp(32px,4vw,48px);line-height:1.05;margin:0 0 12px}
+h2{font-family:var(--head);font-weight:600;letter-spacing:-.03em;font-size:24px;margin:56px 0 12px}
+h3{font-size:16px;font-weight:600;margin:22px 0 6px}
+p,li{color:var(--ink-2)}
+.lead{font-size:18px}
+.k{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 0;margin:16px 0}
+.box div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:11px 18px;border-bottom:1px solid var(--line)}
+.box div:last-child{border-bottom:0}
+.box span{color:var(--ink)}
+.box em{font-style:normal;font-family:var(--mono);font-size:13px;text-align:right}
+.box small{grid-column:1/-1;font-size:13px;color:var(--ink-3)}
+.han{font-family:var(--han);font-weight:600}
+code{font-family:var(--mono);font-size:13px;background:var(--panel-2);padding:1px 6px;border-radius:5px}
+.risk{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3)}
+@media (max-width:860px){.lay{grid-template-columns:minmax(0,1fr);gap:20px}.toc{position:static;flex-direction:row;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap nav">
+  <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="3.5" width="21" height="17" rx="3.6" fill="#2B36F0"/><rect x="15.4" y="6.2" width="4" height="4" rx=".8" fill="#F1ECE2"/><rect x="4.6" y="12.4" width="14.8" height="2.3" rx="1.15" fill="#F1ECE2"/><rect x="7.4" y="16" width="9.2" height="2.3" rx="1.15" fill="#F1ECE2" opacity=".55"/></svg>SUBTITLED</a>
+  <a class="back" href="/">Back to the radar</a><a class="btn" href="/#token">Buy $SUBTITLED</a>
+</div></header>
+<div class="wrap lay">
+  <nav class="toc" aria-label="Docs"><a href="#how">How it works</a><a href="#cards">What a card shows</a><a href="#radar">The China radar</a><a href="#copies">Original or copy</a><a href="#verified">Verified or AI read</a><a href="#receipts">Receipts</a><a href="#token">The token</a><a href="#faq">FAQ</a><a href="#risks">Risks</a><a href="#disclaimer">Disclaimer</a></nav>
+  <article>
+    <span class="k">Docs</span>
+    <h1>Every Chinese meme, subtitled.</h1>
+    <p class="lead">Most of what trades on four.meme is named in Chinese. SUBTITLED translates and explains every one of those names, checks it against what China is searching right now, and tells you which coin is the original.</p>
+
+    <h2 id="how">How it works</h2>
+    <p>Paste any BNB Chain contract address. SUBTITLED reads the token from four.meme and DexScreener, reads China's Baidu hot list and four.meme's most searched words, and builds one story card for the coin. Nothing is connected and nothing is signed: SUBTITLED only ever needs the public contract address.</p>
+    <p>On top of single lookups there is <b>today's deck</b>: ten cards, refreshed every ten minutes. Coins that match a topic on Baidu's hot list come first, then a coin named after a word four.meme is searching for, then the biggest Chinese coins by 24h volume.</p>
+
+    <h2 id="cards">What a card shows</h2>
+    <div class="box">
+      <div><span>The characters</span><em class="han">蓝色大肥鱼</em><small>The coin's name, set large in a Chinese typeface.</small></div>
+      <div><span>The pinyin</span><em>lán sè dà féi yú</em><small>How it is pronounced, with tone marks. The Hear it button reads it out loud with your browser's Chinese voice.</small></div>
+      <div><span>The English subtitle</span><em>Big Blue Fat Fish</em><small>What the name means, said the way a film subtitle would.</small></div>
+      <div><span>The joke, the news or the meaning</span><em>1–2 lines</em><small>Why the name exists: the meme, the person or the headline behind it.</small></div>
+      <div><span>Tags</span><em>Baidu #5 · 6 copies · ✓</em><small>China radar rank, original or copy, wave, and whether the subtitle is verified.</small></div>
+      <div><span>Market cap, volume and change</span><em>live</em><small>From DexScreener, or from four.meme while a coin is still on its bonding curve.</small></div>
+      <div><span>The stamp</span><em>14.12 22:57</em><small>The time SUBTITLED first read the coin. Its market cap at that moment goes on the receipts board.</small></div>
+    </div>
+    <p>Every card downloads as a 9:16 story or a 1:1 square, ready for X.</p>
+
+    <h2 id="radar">The China radar</h2>
+    <p>Every ten minutes SUBTITLED reads the top 50 topics on <b>Baidu's hot list</b>, the biggest real-time search ranking in China. Each topic is translated, and the words in it that a memecoin could be named after are searched on BNB Chain. A coin counts as a hit when its name or ticker shares a real piece of the topic, for example three or more Chinese characters, or a name like DeepSeek, and it has trades or a market cap worth noticing.</p>
+    <p>Example from 14 December 2026: Baidu's #5 topic was “DeepSeek想要变成人了” (“DeepSeek wants to become human”). A coin called <span class="han">蓝色大肥鱼</span> with the ticker $DeepSeek was already trading on BNB Chain. <span class="han">蓝色大肥鱼</span>, “big blue fat fish”, is the Chinese internet's nickname for DeepSeek.</p>
+    <p>Topics that look like a meme but have no coin yet are shown as <b>watching</b>. Disasters, deaths and politics are never matched.</p>
+
+    <h2 id="copies">Original or copy</h2>
+    <p>A Chinese name that starts to run gets copied within minutes. On 14 December, 19 coins on BNB Chain shared the name <span class="han">海水过滤器</span>. Only one of them was worth more than $3K. For every card SUBTITLED finds all BNB coins with the same name and shows how many there are, which one is the oldest, and how much of the volume this one has.</p>
+
+    <h2 id="verified">Verified or AI read</h2>
+    <p><b>✓ Verified</b> means the subtitle was checked by hand against sources. <b>AI read</b> means an AI wrote it and the origin is not confirmed yet. The AI is a Chinese-native model told never to invent news, people or dates, and to say so when it is not sure. It can still be wrong, especially with puns and very new slang.</p>
+
+    <h2 id="receipts">Receipts</h2>
+    <p>The first time SUBTITLED reads a coin, it stamps the card with the time and the market cap. The receipts board on the front page compares every stamp with the market cap now. Stamps are written once and never edited.</p>
+
+    <h2 id="token">The token</h2>
+    <p>$SUBTITLED is a tax token on four.meme. four.meme's tax contract splits every buy and sell tax on-chain between a project wallet, a burn and liquidity. The split and the CA are on the front page.</p>
+    <div class="box">
+      <div><span>Project wallet</span><em>AI + Deck fund</em><small>Pays the AI that reads every new Chinese coin, and funds the Deck fund.</small></div>
+      <div><span>The Deck fund</span><em>daily</em><small>Each day it buys the deck's #1 card and holds it in a public wallet you can check.</small></div>
+      <div><span>Burn and liquidity</span><em>automatic</em><small>Handled by four.meme's tax contract on every trade.</small></div>
+    </div>
+
+    <h2 id="faq">FAQ</h2>
+    <h3>Do I need to connect a wallet?</h3><p>No. SUBTITLED never asks for a wallet connection, a signature or a seed phrase. If you paste something that looks like a seed phrase, it is cleared at once.</p>
+    <h3>Which coins does it read?</h3><p>Any token on BNB Chain with trades: four.meme, flap.sh, PancakeSwap and more. Names without Chinese still get a card, which says so.</p>
+    <h3>How fresh is the data?</h3><p>The deck and the radar refresh every ten minutes. A single lookup is fresh each time you paste a CA.</p>
+    <h3>Why is a subtitle marked AI read?</h3><p>Nobody has checked it by hand yet. Most fresh coins start that way.</p>
+    <h3>Does a Baidu match mean I should buy?</h3><p>No. It means China is talking about the topic and a coin with that name exists. Most of them are copies, and many go to zero.</p>
+
+    <h2 id="risks">Risks</h2>
+    <ul>
+      <li>Machine translations can be wrong. Read the tag before you trust a subtitle.</li>
+      <li>Market data comes from four.meme and DexScreener and can lag or be missing.</li>
+      <li>Coins named after a trend are often launched by many people at once, and most of them are copies.</li>
+      <li>Memecoins are highly speculative and can lose all their value in minutes.</li>
+    </ul>
+
+    <h2 id="disclaimer">Disclaimer</h2>
+    <p>SUBTITLED is an information tool. Nothing on this site is financial advice, an offer or a recommendation to buy or sell any token. Do your own research.</p>
+    <p class="risk">SUBTITLED reads only public data: Baidu's public hot list, four.meme's public API and DexScreener.</p>
+  </article>
+</div>
+</body>
+</html>

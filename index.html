@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUBTITLED · Every Chinese meme, subtitled.</title>
+<meta name="description" content="Paste any BNB Chain CA and get the characters, the pinyin, an English subtitle and the joke or news behind the name, matched live against what China is searching on Baidu. Every card is stamped and made to be posted.">
+<meta name="theme-color" content="#F1ECE2">
+<meta property="og:title" content="SUBTITLED · Every Chinese meme, subtitled.">
+<meta property="og:description" content="Chinese memecoins on BNB Chain, translated and explained, matched live against China's Baidu hot list.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/grafik/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="/grafik/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect x=%271.5%27 y=%273.5%27 width=%2721%27 height=%2717%27 rx=%273.6%27 fill=%27%232B36F0%27/%3E%3Crect x=%2715.4%27 y=%276.2%27 width=%274%27 height=%274%27 rx=%27.8%27 fill=%27%23F1ECE2%27/%3E%3Crect x=%274.6%27 y=%2712.4%27 width=%2714.8%27 height=%272.3%27 rx=%271.15%27 fill=%27%23F1ECE2%27/%3E%3Crect x=%277.4%27 y=%2716%27 width=%279.2%27 height=%272.3%27 rx=%271.15%27 fill=%27%23F1ECE2%27 opacity=%27.55%27/%3E%3C/svg%3E"><link rel="apple-touch-icon" href="/grafik/fav.png">
+<link rel="preload" href="/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/spline-sans-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Noto+Sans+SC:wght@500&family=Noto+Serif+SC:wght@600;900&family=Spline+Sans+Mono:wght@400;500&family=Unbounded:wght@600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"u-head";src:url("/fonts/unbounded.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"u-body";src:url("/fonts/hanken-grotesk.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"u-mono";src:url("/fonts/spline-sans-mono.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--bg:#F1ECE2;--panel:#FAF7F0;--panel-2:#E9E2D4;--line:#D8CEBD;--line-2:#C2B49D;--ink:#100E0B;--ink-2:#3B352C;--ink-3:#6E6556;--faint:#A39886;--accent:#2B36F0;--accent-hi:#4049FF;--accent-dim:rgba(43,54,240,.10);--up:#0F7A50;--down:#CF2E3E;--head:"u-head","Unbounded",system-ui,sans-serif;--sans:"u-body","Hanken Grotesk",system-ui,sans-serif;--mono:"u-mono","Spline Sans Mono",ui-monospace,Menlo,monospace;--han:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif;--py:"Noto Sans SC","Noto Sans CJK SC",system-ui,sans-serif;--max:1240px;--gut:clamp(16px,3.2vw,32px)}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3{font-family:var(--head);font-weight:600;letter-spacing:-.035em}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+::selection{background:var(--accent);color:#fff}
+:focus-visible{outline:1.5px solid var(--accent);outline-offset:2px}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line-2);background:transparent;font-size:14px;font-weight:500;white-space:nowrap;transition:background .15s,border-color .15s}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pri:hover{background:var(--accent-hi);border-color:var(--accent-hi)}
+.btn.sm{height:34px;padding:0 12px;font-size:13px}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.label{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.dot{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
+.dot::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--faint)}
+.dot.live{color:var(--ink-2)}.dot.live::before{background:var(--up);box-shadow:0 0 0 3px rgba(15,122,80,.18)}
+.up{color:var(--up)}.down{color:var(--down)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:40;background:rgba(241,236,226,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.nav{display:flex;align-items:center;gap:28px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:600;font-size:16px;letter-spacing:.08em}
+.brand svg{width:24px;height:24px;flex:none}
+.links{display:flex;gap:22px;font-size:14px;color:var(--ink-2)}
+.links a:hover{color:var(--ink)}
+.nav-r{margin-left:auto;display:flex;align-items:center;gap:14px}
+.nav-r .zm{font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+.nav-r .zm i{font-style:normal;font-family:var(--han);font-weight:600;color:var(--ink-2);margin-right:6px}
+@media (max-width:1100px){.links{display:none}}
+@media (max-width:760px){.nav-r .zm{display:none}}
+</style>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="SUBTITLED home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="3.5" width="21" height="17" rx="3.6" fill="#2B36F0"/><rect x="15.4" y="6.2" width="4" height="4" rx=".8" fill="#F1ECE2"/><rect x="4.6" y="12.4" width="14.8" height="2.3" rx="1.15" fill="#F1ECE2"/><rect x="7.4" y="16" width="9.2" height="2.3" rx="1.15" fill="#F1ECE2" opacity=".55"/></svg>SUBTITLED</a>
+    <nav class="links" aria-label="Main"><a href="#top">Subtitle a CA</a><a href="#radar">China radar</a><a href="#receipts">Receipts</a><a href="#how">How it works</a><a href="#token" data-ticker>$SUBTITLED</a><a href="/docs.html">Docs</a></nav>
+    <div class="nav-r"><span class="zm"><i>字幕</i>zìmù · subtitles</span><a class="btn sm pri" data-buy href="#token">Buy <span data-ticker>$SUBTITLED</span></a></div>
+  </div>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:48px;align-items:center;padding:48px 0 36px}
+.kick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:22px;font-family:var(--mono);font-size:12.5px;color:var(--ink-2);min-height:19px}
+.kick b{font-weight:500;color:var(--accent)}
+.kick .sep{color:var(--faint)}
+.hero h1{font-size:clamp(34px,3.95vw,56px);line-height:1}
+.hero h1 span{display:block}
+@media (min-width:761px){.hero h1 span{white-space:nowrap}}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.sub{margin-top:20px;font-size:18px;color:var(--ink-2);max-width:34rem}
+.check{display:flex;gap:10px;margin-top:28px;max-width:600px;padding:8px;border:1px solid var(--line-2);border-radius:14px;background:var(--panel)}
+.check:focus-within{border-color:var(--accent)}
+.check input{flex:1;height:48px;border:0;outline:0;background:transparent;padding:0 12px;font-family:var(--mono);font-size:16px}
+.check input::placeholder{color:var(--ink-3)}
+.check .btn{height:48px;padding:0 22px;font-weight:600}
+.msg{margin-top:10px;max-width:600px;font-size:13.5px;color:var(--ink-2)}
+.msg.err{color:var(--down)}
+.safe{display:flex;gap:9px;margin-top:14px;max-width:600px;font-size:13.5px;color:var(--ink-3)}
+.safe svg{flex:none;width:16px;height:16px;margin-top:2px;color:var(--ink-2)}
+.safe b{font-weight:500;color:var(--ink-2)}
+.tries{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px;max-width:600px;font-size:13.5px;color:var(--ink-3)}
+.chip{display:inline-flex;align-items:center;height:30px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-family:var(--mono);font-size:12.5px;color:var(--ink-2)}
+.chip:hover{border-color:var(--line-2);color:var(--ink)}
+.tries .dot{margin-left:auto}
+.stage{position:relative;width:340px;justify-self:end;margin-right:48px}
+.ghost{position:absolute;inset:0 0 auto 0;aspect-ratio:9/16;border-radius:22px;pointer-events:none;background:var(--s-bg)}
+.g1{transform:translateX(26px) scale(.95);z-index:1}
+.g2{transform:translateX(48px) scale(.9);z-index:0}
+.front{position:relative;z-index:2}
+.tap{position:absolute;top:0;bottom:0;z-index:3;width:35%;border:0;background:transparent;padding:0}
+.tap.l{left:0}.tap.r{right:0;width:65%}
+.cap{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.cap b{font-weight:500;color:var(--ink-2)}
+.acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.acts .btn{flex:1}
+@media (max-width:1000px){.hero{grid-template-columns:minmax(0,1fr);gap:36px}.stage{justify-self:center;margin-right:40px;width:min(320px,74vw)}}
+@media (max-width:760px){.hero{padding:26px 0 24px}.kick{margin-bottom:16px;font-size:11.5px}.sub{font-size:15.5px;margin-top:14px}.check{flex-direction:column;margin-top:20px}.stage{width:min(300px,76vw);margin-right:32px}.g1{transform:translateX(20px) scale(.95)}.g2{transform:translateX(36px) scale(.9)}.tries .dot{margin-left:0;width:100%}}
+</style>
+<main id="top" class="wrap">
+  <section class="hero">
+    <div>
+      <div class="kick" id="kick"><span>Baidu's top 50, checked against BNB Chain</span><span class="sep">/</span><span>Can you read it?</span></div>
+      <h1><span>Every Chinese meme,</span> <span><em>subtitled.</em></span></h1>
+      <p class="sub">Paste any BNB Chain CA and get the characters, the pinyin, an English subtitle, the joke or news behind the name, and whether China is talking about it right now. Every card is stamped and made to be posted.</p>
+      <form class="check" id="f" novalidate>
+        <input id="ca" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste any BNB Chain CA" aria-label="BNB Chain contract address">
+        <button class="btn pri" type="submit" id="go">Subtitle it</button>
+      </form>
+      <p class="msg" id="msg" role="status" hidden></p>
+      <p class="safe"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.6 2.8 3.7v4c0 3.1 2.2 5.6 5.2 6.7 3-1.1 5.2-3.6 5.2-6.7v-4z"/><path d="m5.7 8 1.6 1.6 3-3.1" stroke-linecap="round"/></svg><span><b>Read-only.</b> SUBTITLED only reads public token data. It never asks for a wallet connection, a signature or a seed phrase.</span></p>
+      <div class="tries"><span>Not sure what to paste?</span><button class="chip" type="button" id="play">Play today's deck</button><span class="dot" id="status">Loading the radar</span></div>
+    </div>
+
+    <div class="stage" aria-label="Story player">
+      <div class="ghost g2" id="g2"></div>
+      <div class="ghost g1" id="g1"></div>
+      <div class="front">
+        <div id="card"></div>
+        <button class="tap l" type="button" id="tl" aria-label="Previous card"></button>
+        <button class="tap r" type="button" id="tr" aria-label="Next card"></button>
+      </div>
+      <div class="cap"><span id="cap-who"><b>Today's deck</b> · radar hits first</span><span id="cap-n">1 / 10</span></div>
+      <div class="acts"><button class="btn sm" type="button" id="hear" hidden>Hear it</button><button class="btn sm" type="button" id="save">Download</button><button class="btn sm pri" type="button" id="post">Post on X</button></div>
+    </div>
+  </section>
+
+<style>
+.story{container-type:inline-size;position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:var(--s-bg);color:var(--s-ink)}
+.story.sq{aspect-ratio:1/1}
+.story.x{border-radius:0!important;box-shadow:none!important}
+.t-blue{--s-bg:#2B36F0;--s-ink:#F1ECE2;--s-ink2:#C9CCF6;--s-line:rgba(241,236,226,.28);--s-cap:#F1ECE2;--s-capink:#2B36F0}
+.t-ink{--s-bg:#100E0B;--s-ink:#F1ECE2;--s-ink2:#A39886;--s-line:rgba(241,236,226,.16);--s-cap:#2B36F0;--s-capink:#fff}
+.t-paper{--s-bg:#FAF7F0;--s-ink:#100E0B;--s-ink2:#6E6556;--s-line:#D8CEBD;--s-cap:#100E0B;--s-capink:#FAF7F0;box-shadow:inset 0 0 0 1px #C2B49D}
+.s{position:absolute;inset:0;display:flex;flex-direction:column;padding:7cqw 7.5cqw 6.5cqw}
+.seg{display:flex;gap:1.3cqw;margin-bottom:5.5cqw}
+.seg i{flex:1;height:.9cqw;border-radius:1cqw;background:var(--s-line);position:relative;overflow:hidden}
+.seg i.done{background:var(--s-ink)}
+.seg i.on::after{content:"";position:absolute;inset:0;background:var(--s-ink);transform-origin:left;animation:seg 7s linear forwards}
+@keyframes seg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.s-top{display:flex;align-items:center;justify-content:space-between;gap:2cqw;font-family:var(--head);font-weight:600;font-size:3.6cqw;letter-spacing:.08em}
+.s-top .m{display:flex;align-items:center;gap:2cqw}
+.s-top svg{width:5.6cqw;height:5.6cqw}
+.s-top .n{font-family:var(--mono);font-weight:500;letter-spacing:.02em;white-space:nowrap}
+.s-body{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.han{font-family:var(--han);font-weight:900;font-size:var(--fs,22cqw);line-height:1.08;white-space:nowrap}
+.han.lat{font-family:var(--head);font-weight:600;letter-spacing:-.04em}
+.py{margin-top:1.6cqw;font-family:var(--py);font-weight:500;font-size:4.4cqw;letter-spacing:.04em;color:var(--s-ink2)}
+.cc{align-self:flex-start;margin-top:4.2cqw;padding:1.4cqw 3cqw 1.6cqw;background:var(--s-cap);color:var(--s-capink);font-weight:600;font-size:6.2cqw;line-height:1.2;letter-spacing:-.01em;border-radius:1.2cqw}
+.tags{display:flex;flex-wrap:wrap;gap:1.4cqw;margin-top:4cqw}
+.tags i{font-style:normal;font-family:var(--mono);font-size:2.6cqw;letter-spacing:.05em;text-transform:uppercase;padding:.9cqw 2.2cqw;border:1px solid var(--s-line);border-radius:10cqw;color:var(--s-ink2);white-space:nowrap}
+.tags i.hot{background:var(--s-ink);color:var(--s-bg);border-color:var(--s-ink)}
+.tags i.ok{color:var(--s-ink)}
+.tags i.ai{border-style:dashed;color:var(--s-ink)}
+.kind{margin-top:4.6cqw;font-family:var(--mono);font-size:3cqw;letter-spacing:.08em;text-transform:uppercase;color:var(--s-ink2)}
+.why{margin-top:1.8cqw;font-size:4.05cqw;line-height:1.34;color:var(--s-ink2)}
+.why b{font-weight:600;color:var(--s-ink)}
+.from{margin-top:3cqw;font-family:var(--mono);font-size:3cqw;color:var(--s-ink2)}
+.rows{margin-top:4cqw}
+.rows div{display:flex;justify-content:space-between;gap:4cqw;padding:2cqw 0;border-top:1px solid var(--s-line);font-size:3.7cqw;color:var(--s-ink2)}
+.rows em{font-style:normal;font-family:var(--mono);color:var(--s-ink);white-space:nowrap}
+.foot{display:flex;justify-content:space-between;gap:3cqw;padding-top:3.6cqw;border-top:1px solid var(--s-line);font-family:var(--mono);font-size:3cqw;color:var(--s-ink2)}
+.foot b{font-weight:500;color:var(--s-ink)}
+/* square 1:1: name left, story right */
+.story.sq .s{padding:6cqw 6.5cqw 5.5cqw}
+.story.sq .seg{display:none}
+.story.sq .s-top{font-size:3cqw}
+.story.sq .s-top svg{width:4.6cqw;height:4.6cqw}
+.story.sq .s-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6cqw;align-items:center}
+.story.sq .han{font-size:calc(var(--fs,22cqw) * .5)}
+.story.sq .py{font-size:3cqw}
+.story.sq .cc{font-size:4.2cqw;margin-top:3cqw}
+.story.sq .tags{margin-top:3cqw}
+.story.sq .tags i{font-size:2cqw}
+.story.sq .kind{margin-top:0;font-size:2.3cqw}
+.story.sq .why{font-size:3.05cqw}
+.story.sq .from{font-size:2.3cqw;margin-top:2.4cqw}
+.story.sq .rows{margin-top:3cqw}
+.story.sq .rows div{font-size:2.8cqw;padding:1.6cqw 0}
+.story.sq .foot{font-size:2.4cqw;padding-top:3cqw}
+</style>
+
+<style>
+.radar{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);margin-bottom:28px;overflow:hidden}
+.radar>div{padding:16px 18px}
+.radar>div+div{border-left:1px solid var(--line)}
+.r-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+.r-row{display:grid;grid-template-columns:44px minmax(0,1.3fr) 18px minmax(0,1fr);gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.r-row:first-of-type{border-top:0}
+button.r-row{width:100%;text-align:left;background:none;border-left:0;border-right:0;border-bottom:0;font:inherit;color:inherit;padding:11px 0}
+button.r-row:hover .r-c b{color:var(--accent)}
+.rk{font-family:var(--mono);font-size:12px;color:#fff;background:var(--ink);border-radius:6px;text-align:center;padding:3px 0}
+.r-t b{display:block;font-family:var(--han);font-weight:600;font-size:15.5px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r-t small{display:block;font-size:13px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r-ar{color:var(--faint);font-family:var(--mono)}
+.r-c{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+.r-c b{font-family:var(--han);font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.r-c small{font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+.r-c.none b{font-family:var(--sans);font-weight:500;font-size:13.5px;color:var(--ink-3)}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.words span{display:inline-flex;align-items:baseline;gap:7px;padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:13px;color:var(--ink-3)}
+.words span b{font-family:var(--han);font-weight:600;font-size:15px;color:var(--ink)}
+.words span:nth-child(-n+2){border-color:var(--accent)}
+.r-note{margin-top:12px;font-size:12.5px;color:var(--ink-3)}
+.r-empty{padding:14px 0;font-size:14px;color:var(--ink-3)}
+@media (max-width:900px){.radar{grid-template-columns:minmax(0,1fr)}.radar>div+div{border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:560px){.r-row{grid-template-columns:40px minmax(0,1fr);row-gap:6px}.r-ar{display:none}.r-c{grid-column:2}}
+.deck-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 10px}
+.deck{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));overflow:hidden}
+.deck button{display:flex;flex-direction:column;gap:5px;align-items:flex-start;text-align:left;padding:13px 14px;border:0;border-left:1px solid var(--line);background:transparent;font-size:12.5px;line-height:1.25;color:var(--ink-2);min-height:112px}
+.deck button:first-child{border-left:0}
+.deck button span{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.deck button strong{font-family:var(--han);font-weight:600;font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.deck button em{margin-top:auto;font-style:normal;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+.deck button em.hot{color:var(--accent)}
+.deck button:hover{background:var(--panel-2)}
+.deck button.on span,.deck button.on strong{color:var(--accent)}
+@media (max-width:1000px){.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.deck button{flex:none;width:136px;scroll-snap-align:start}}
+</style>
+  <section class="card radar" id="radar" aria-label="China radar">
+    <div>
+      <div class="r-h"><span class="label">China radar · Baidu hot list → BNB Chain</span><span class="dot" id="r-dot">Checking</span></div>
+      <div id="r-rows"><p class="r-empty">Reading China's hot list…</p></div>
+    </div>
+    <div>
+      <div class="r-h"><span class="label">Most searched on four.meme</span></div>
+      <div class="words" id="r-words"></div>
+      <p class="r-note">Every word subtitled. Tap a radar hit to play its card.</p>
+    </div>
+  </section>
+  <div class="deck-h"><span class="label">Today's deck · <span id="deck-n">10</span> cards · radar hits first</span><span class="label">Story 9:16 · Square 1:1</span></div>
+  <nav class="card deck" id="deck" aria-label="Today's deck"></nav>
+
+<style>
+.sec{padding:96px 0 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:22px;flex-wrap:wrap}
+.head h2{font-size:clamp(28px,3.2vw,40px);line-height:1.05}
+.head p{margin-top:8px;color:var(--ink-2);max-width:36rem}
+.tabs{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2)}
+.tabs button{height:30px;padding:0 12px;border:0;border-radius:7px;background:transparent;font-size:13.5px;color:var(--ink-3);white-space:nowrap}
+.tabs button.on{background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
+.bar-r{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 18px}
+.cell{display:flex;flex-direction:column;gap:10px;min-width:0}
+.cell .story{border-radius:14px;cursor:pointer}
+.cell .row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--ink-2)}
+.cell .row b{font-family:var(--han);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cell .row b span{font-family:var(--mono);font-weight:400;font-size:11px;color:var(--ink-3);margin-right:6px}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.sec{padding-top:72px}}
+</style>
+  <section class="sec" id="cards">
+    <div class="head">
+      <div><h2>Today's deck</h2><p>The Chinese coins worth reading today: whatever matches China's hot list first, then the biggest Chinese names on four.meme. Tap one to play it, or download it for X.</p></div>
+      <div class="bar-r"><div class="tabs" id="fmt" role="tablist"><button type="button" class="on" data-fmt="story">Story 9:16</button><button type="button" data-fmt="square">Square 1:1</button></div></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+<style>
+.rc{overflow:hidden}
+.rc-h,.rc-r{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) repeat(2,minmax(0,1fr)) 90px;gap:14px;align-items:center;padding:0 18px}
+.rc-h{height:38px;border-bottom:1px solid var(--line)}
+.rc-h span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.rc-r{min-height:60px;border-bottom:1px solid var(--line)}
+.rc-r:last-child{border-bottom:0}
+.rc-r .nm b{display:block;font-family:var(--han);font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc-r .nm small,.rc-r .t{font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+.rc-r .v{font-family:var(--mono);font-size:13.5px}
+.r{text-align:right}
+.xx{font-family:var(--mono);font-size:15px;text-align:right}
+.rc-empty{padding:28px 18px;color:var(--ink-2)}
+.rc-empty b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
+@media (max-width:760px){.rc-h{display:none}.rc-r{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 14px}.rc-r .t,.rc-r .hm{display:none}}
+</style>
+  <section class="sec" id="receipts">
+    <div class="head"><div><h2>Receipts</h2><p>Every card is stamped with the time and the market cap when SUBTITLED first read it. This board shows what happened next. Nothing here is edited by hand.</p></div><span class="dot" id="rc-dot">Loading</span></div>
+    <div class="card rc"><div class="rc-h"><span>Coin</span><span>Subtitled</span><span class="r">At</span><span class="r">Now</span><span class="r">Since</span></div><div id="rc-rows"><p class="rc-empty">Loading the receipts…</p></div></div>
+  </section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.steps{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.steps>div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.steps .k{font-family:var(--mono);font-size:12px;color:var(--accent);padding-top:2px}
+.steps b{font-weight:500}
+.steps p{grid-column:2;font-size:14.5px;color:var(--ink-2)}
+.receipt{padding:6px 0}
+.rh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px dashed var(--line-2)}
+.rh b{font-weight:500}
+.rl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:11px 20px;align-items:baseline}
+.rl span{font-size:14px;color:var(--ink-2)}
+.rl em{font-style:normal;font-family:var(--mono);font-size:13px;text-align:right;white-space:nowrap}
+.rl small{grid-column:1/-1;font-size:12.5px;color:var(--ink-3)}
+.split{display:flex;height:10px;border-radius:6px;overflow:hidden;gap:2px;margin:10px 20px 4px}
+.split i{display:block;height:100%}
+.specs{padding:6px 0;margin:0}
+.specs>div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 18px;border-bottom:1px solid var(--line);font-size:14px}
+.specs>div:last-child{border-bottom:0}
+.specs dt{color:var(--ink-2)}
+.specs dd{margin:0;font-family:var(--mono);font-size:13px;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.carow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;margin-top:12px}
+.carow .ca{flex:1;min-width:0;font-family:var(--mono);font-size:13px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.carow .ca.has{color:var(--ink)}
+@media (max-width:1000px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+  <section class="sec" id="how">
+    <div class="two">
+      <div>
+        <div class="head" style="margin-bottom:18px"><div><h2>Read China before the chart does.</h2><p>Western traders see a row of characters. SUBTITLED reads them, checks what China is searching right now and tells you which coin is the original.</p></div></div>
+        <div class="steps">
+          <div><span class="k">01</span><b>Paste any BNB Chain CA</b><p>A four.meme coin, a flap.sh coin, anything on PancakeSwap. Only the public contract address, nothing to connect and nothing to sign.</p></div>
+          <div><span class="k">02</span><b>We read China and the chain</b><p>Baidu's hot list and four.meme's top searches, every ten minutes, matched against live coins from four.meme and DexScreener.</p></div>
+          <div><span class="k">03</span><b>Get the card, stamped</b><p>Characters, pinyin, the English subtitle and the story behind it. Download it as 9:16 or 1:1 and post it. The stamp goes on the receipts board.</p></div>
+        </div>
+      </div>
+      <div class="card receipt">
+        <div class="rh"><b>What every card shows</b><span class="label">One card per coin</span></div>
+        <div class="rl"><span>The characters and the pinyin</span><em>币安人生 · bì ān rén shēng</em></div>
+        <div class="rl"><span>The English subtitle</span><em>Binance Life</em></div>
+        <div class="rl"><span>The joke, the news or the meaning</span><em>1–2 lines</em><small>Who said it, where it started and why traders care.</small></div>
+        <div class="rl"><span>China radar</span><em>Baidu #5</em><small>Shown when the name matches a topic on Baidu's live hot list.</small></div>
+        <div class="rl"><span>Original or copy</span><em>1 of 19 copies</em><small>Every BNB coin with the same name, which one is oldest and who has the volume.</small></div>
+        <div class="rl"><span>Verified or AI read</span><em>✓ / AI</em><small>Verified means checked by hand against sources. AI read means the origin is not confirmed yet.</small></div>
+        <div class="rl"><span>The stamp</span><em>14.12 22:57 · $457.9K</em><small>When SUBTITLED first read the coin, and its market cap then.</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="token">
+    <div class="head"><div><h2 data-ticker>$SUBTITLED</h2><p>The coin behind the subtitles, a tax token on four.meme. The tax pays for the AI that reads every new Chinese coin, and part of it feeds the Deck fund.</p></div></div>
+    <div class="two">
+      <div>
+        <dl class="card specs" id="specs"></dl>
+        <div class="card carow"><span class="label" data-ticker>$SUBTITLED</span><span class="ca" id="ca-show">CA posts at launch</span><button class="btn sm" type="button" id="copy-ca">Copy</button><a class="btn sm pri" data-buy href="#token">Buy</a></div>
+      </div>
+      <div class="card receipt" id="fees"></div>
+    </div>
+  </section>
+</main>
+
+<style>
+footer{margin-top:110px;border-top:1px solid var(--line)}
+.foot-g{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px;padding:40px 0 28px}
+.foot-g p{margin-top:12px;font-size:13.5px;color:var(--ink-3);max-width:22rem}
+.foot-g h4{margin:0 0 12px;font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.foot-g ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:14px;color:var(--ink-2)}
+.foot-g a:hover{color:var(--ink)}
+.risk{border-top:1px solid var(--line);padding:16px 0 30px;font-size:12.5px;color:var(--ink-3)}
+@media (max-width:1000px){.foot-g{grid-template-columns:repeat(3,minmax(0,1fr))}.foot-g>div:first-child{grid-column:1/-1}}
+@media (max-width:760px){.foot-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<footer>
+  <div class="wrap">
+    <div class="foot-g">
+      <div><a class="brand" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="3.5" width="21" height="17" rx="3.6" fill="#2B36F0"/><rect x="15.4" y="6.2" width="4" height="4" rx=".8" fill="#F1ECE2"/><rect x="4.6" y="12.4" width="14.8" height="2.3" rx="1.15" fill="#F1ECE2"/><rect x="7.4" y="16" width="9.2" height="2.3" rx="1.15" fill="#F1ECE2" opacity=".55"/></svg>SUBTITLED</a><p>Every Chinese meme on BNB Chain, subtitled, and matched against what China is searching right now.</p></div>
+      <div><h4>Product</h4><ul><li><a href="#top">Subtitle a CA</a></li><li><a href="#radar">China radar</a></li><li><a href="#receipts">Receipts</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="/docs.html">Docs</a></li><li><a href="/docs.html#cards">What a card shows</a></li><li><a href="/docs.html#faq">FAQ</a></li></ul></div>
+      <div><h4>Token</h4><ul><li><a data-buy href="#token">Buy <span data-ticker>$SUBTITLED</span></a></li><li><a data-x href="#token">X</a></li><li><a href="/docs.html#risks">Risks</a></li></ul></div>
+    </div>
+    <div class="risk">Subtitles marked AI read are machine translations and can be wrong. Market data comes from four.meme and DexScreener and can lag. A coin matching a Baidu trend is not a reason to buy it, and most coins with the same name are copies. Nothing here is financial advice. Memecoins are highly speculative.</div>
+  </div>
+</footer>
+
+<script>
+/* ===== Fill in at launch ===== */
+const CONFIG = {
+  ticker: "SUBTITLED",
+  ca: "",          // the $SUBTITLED CA on four.meme
+  buy: "",         // optional buy link. Empty = the four.meme page for the CA
+  x: "",           // X profile link
+  domain: "",      // e.g. "subtitled.fun", shown on the cards and in the post text
+  platform: "four.meme · BNB Chain",
+  tax: "1% buy · 1% sell",
+  fees: [ { label: "Project wallet", note: "Pays the AI that reads every new coin, and the Deck fund that buys the day's #1 card", pct: 60 }, { label: "Burn", note: "Burned on every trade by four.meme's tax contract", pct: 20 }, { label: "Liquidity", note: "Added to the PancakeSwap pool", pct: 20 } ],
+  deckFund: ""     // public wallet of the Deck fund, shown when set
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js" defer></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const safeWhy = s => esc(s).replace(/&lt;b&gt;/g, "<b>").replace(/&lt;\/b&gt;/g, "</b>");
+const plain = s => String(s || "").replace(/<[^>]+>/g, "");
+const TICK = "$" + CONFIG.ticker;
+const CA = /^0x[0-9a-fA-F]{40}$/.test(CONFIG.ca) ? CONFIG.ca : "";
+const BUY = CONFIG.buy || (CA ? "https://four.meme/token/" + CA : "");
+const T = ["t-blue", "t-ink", "t-paper"];
+const isCJK = s => /[㐀-鿿]/.test(s || "");
+const usd = v => { v = +v || 0; const a = Math.abs(v); return a >= 1e9 ? "$" + (v / 1e9).toFixed(2) + "B" : a >= 1e6 ? "$" + (v / 1e6).toFixed(2) + "M" : a >= 1e3 ? "$" + (v / 1e3).toFixed(1) + "K" : "$" + v.toFixed(0); };
+const pct = c => { c = +c || 0; const a = Math.abs(c); return (c >= 0 ? "+" : "−") + (a >= 1000 ? Math.round(a).toLocaleString("en-US") : a.toFixed(a < .1 ? 2 : 1)) + "%"; };
+const short = a => a ? a.slice(0, 6) + "…" + a.slice(-4) : "";
+const hm = ms => { const d = new Date(ms); return String(d.getDate()).padStart(2, "0") + "." + String(d.getMonth() + 1).padStart(2, "0") + " " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
+const mark = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="3.5" width="21" height="17" rx="3.6" fill="currentColor"/><rect x="15.4" y="6.2" width="4" height="4" rx=".8" fill="var(--s-bg)"/><rect x="4.6" y="12.4" width="14.8" height="2.3" rx="1.15" fill="var(--s-bg)"/><rect x="7.4" y="16" width="9.2" height="2.3" rx="1.15" fill="var(--s-bg)" opacity=".55"/></svg>';
+const fs = s => { let n = 0; for (const ch of s) n += /[㐀-鿿]/.test(ch) ? 1 : .62; return Math.min(23, 80 / Math.max(n, 1)).toFixed(2) + "cqw"; };
+
+/* the deck shown while the live one loads, or if it can't load: a snapshot from 14 Dec 2026 */
+const SNAP = { at: 1797285426000, snapshot: true, kick: { rank: 5, ch24: 4000 }, cards: [
+ { h: "蓝色大肥鱼", tk: "$DeepSeek", py: "lán sè dà féi yú", en: "Big Blue Fat Fish", tags: [["hot", "Baidu #5"], ["", "6 share 大肥鱼 · 91% of vol"], ["ok", "✓ Verified"]], k: "The news", w: "The Chinese internet's nickname for <b>DeepSeek</b>: asked to read its own whale logo, the AI called it a big blue fat fish. Baidu's #5 today: <b>“DeepSeek wants to become human.”</b>", from: "PancakeSwap · 14 Dec 2026", mc: "$457.9K", v: "$261.2K", c: 4000, ca: "0xf230ee4940979723a3f5e586f193c76876d58b2b", tile: "Baidu #5", verified: true },
+ { h: "海水过滤器", tk: "海水过滤器", py: "hǎi shuǐ guò lǜ qì", en: "Seawater Filter", tags: [["hot", "#1 search on four.meme"], ["", "1 of 19 copies · only one above $3K"], ["ai", "AI read"]], k: "The meaning", w: "Literally a seawater filter. The oldest coin carries the full line <b>“you're one seawater filter away from turning your life around”</b>. Where the line comes from is not verified yet.", from: "four.meme · 14 Dec 2026", mc: "$16.9K", v: "$5.2K", c: 541, ca: "0xbadec5fe77f02adedc486d3ebfff9451baaeffff", tile: "19 copies" },
+ { h: "黑马", tk: "黑马", py: "hēi mǎ", en: "Dark Horse", tags: [["", "Wave · 马 horse"], ["ok", "✓ Verified"]], k: "The meaning", w: "Chinese for <b>the underdog nobody saw coming</b>. A horse coin for 2026, the Year of the Horse.", from: "four.meme · Jan 2026", mc: "$357.9K", v: "$180.7K", c: 45.66, ca: "0xf9c6e80e9a5807a1214a79449009b48104f94444", tile: "Wave · horse", verified: true },
+ { h: "币安人生", tk: "币安人生", py: "bì ān rén shēng", en: "Binance Life", tags: [["", "Wave · 币安 Binance"], ["ok", "✓ Verified"]], k: "The joke", w: "Binance co-founder He Yi wished a fan BNB, <b>a Binance car, a Binance home and a Binance life</b>. The line went viral and became the flagship Chinese meme.", from: "four.meme · Oct 2025", mc: "$475.2M", v: "$300.2K", c: -0.03, ca: "0x924fa68a0fc644485b8df8abfa0a41c2e7744444", tile: "Wave · Binance", verified: true },
+ { h: "龙虾", tk: "龙虾", py: "lóng xiā", en: "Lobster", tags: [["", "Wave · AI"], ["ok", "✓ Verified"]], k: "The news", w: "Chinese AI fans call running the OpenClaw agent <b>“raising a lobster”</b> (养龙虾). The coin rides that agent craze.", from: "four.meme · Feb 2026", mc: "$9.20M", v: "$114.8K", c: -4.55, ca: "0xeccbb861c0dda7efd964010085488b69317e4444", tile: "Wave · AI", verified: true },
+ { h: "哈基米", tk: "哈基米", py: "hā jī mǐ", en: "Hachimi (Cat)", tags: [["", "Wave · cats"], ["ok", "✓ Verified"]], k: "The joke", w: "Netspeak for <b>cat</b>. It grew out of a catchy anime chant about honey and took over cat videos on Douyin.", from: "four.meme · Oct 2025", mc: "$11.20M", v: "$114.4K", c: -5.26, ca: "0x82ec31d69b3c289e541b50e30681fd1acad24444", tile: "Wave · cats", verified: true },
+ { h: "老子", tk: "老子", py: "lǎo zi", en: "Your Old Man", tags: [["", "Wave · 四川 Sichuan"], ["ok", "✓ Verified"]], k: "The joke", w: "Sichuan slang for <b>a cocky “I”</b>, and also the name of the Daoist sage Laozi. The BSC Foundation bought $50K of it in January.", from: "four.meme · Jan 2026", mc: "$303.1K", v: "$80.1K", c: 10.02, ca: "0x1a5f9d77ca46646cd4937fd8d093f460b66f4444", tile: "Wave · Sichuan", verified: true },
+ { h: "人生K线", tk: "人生K线", py: "rén shēng K xiàn", en: "Life K-Line", tags: [["", "Wave · AI"], ["ok", "✓ Verified"]], k: "The news", w: "An <b>AI fortune-teller</b> that draws your whole life as a candlestick chart. A CCTV feature sent the coin from $2M to $42M.", from: "four.meme · Dec 2025", mc: "$359.5K", v: "$59.6K", c: 12.97, ca: "0x1a1e69f1e6182e2f8b9e8987e83c016ac9444444", tile: "Wave · AI", verified: true },
+ { h: "客服小何", tk: "客服小何", py: "kè fú xiǎo hé", en: "Customer Service Little He", tags: [["", "Wave · He Yi"], ["ok", "✓ Verified"]], k: "The joke", w: "He Yi answers users herself and calls herself Binance's <b>chief customer service officer</b>. The community made the nickname a coin.", from: "four.meme · Oct 2025", mc: "$1.40M", v: "$57.1K", c: 16.13, ca: "0x3ac8e2c113d5d7824ac6ebe82a3c60b1b9d64444", tile: "Wave · He Yi", verified: true },
+ { h: "我踏马来了", tk: "我踏马来了", py: "wǒ tà mǎ lái le", en: "I'm F*cking Here", tags: [["", "Wave · 马 horse"], ["ok", "✓ Verified"]], k: "The joke", w: "He Yi rang in 2026 with this line and a photo on horseback. <b>踏马, “stepping horse”</b>, sounds like the swear word 他妈: a pun for the Year of the Horse.", from: "He Yi's post on X · 1 Jan 2026", mc: "$5.98M", v: "$20.5K", c: -4.21, ca: "0xc51a9250795c0186a6fb4a7d20a90330651e4444", tile: "Wave · horse", verified: true }
+]};
+const SNAP_RADAR = { snapshot: true, at: SNAP.at, hits: [
+  { rank: 5, word: "“DeepSeek想要变成人了”", en: "“DeepSeek wants to become human”", hit: { ca: SNAP.cards[0].ca, name: "蓝色大肥鱼", symbol: "DeepSeek", mcap: 457902, ch24: 4000, copies: 6 } },
+  { rank: 16, word: "B站忍不了“大肥鱼”了", en: "“Bilibili has had enough of the big fat fish”", hit: { ca: SNAP.cards[0].ca, name: "蓝色大肥鱼", symbol: "DeepSeek", mcap: 457902, ch24: 4000, copies: 6, piece: "大肥鱼" } }],
+  watching: [{ rank: 13, word: "“苹果糖 一步臭棋”", en: "“Candied apple was a bad move”" }],
+  words: [{ word: "海水", en: "seawater" }, { word: "过滤器", en: "filter" }, { word: "长虹", en: "Changhong" }, { word: "四川", en: "Sichuan" }, { word: "soyjak", en: "soyjak" }] };
+
+let DECK = SNAP, cards = SNAP.cards, i = 0, timer = null, fmt = "story", lookedUp = null;
+
+function card(d, j, n, opts = {}) {
+  const tone = T[j % 3], cjk = isCJK(d.h), stampT = (d.stamp && d.stamp.t) || DECK.at || Date.now();
+  const segs = opts.segs === false ? "" : `<div class="seg">${Array.from({ length: n }, (_, x) => `<i class="${x < j ? "done" : x === j ? "on" : ""}"></i>`).join("")}</div>`;
+  const tk = d.tk && d.tk !== d.h ? `Ticker ${esc(String(d.tk).replace(/^\$?/, "$"))} · ` : "";
+  return `<div class="story ${tone} ${opts.sq ? "sq" : ""} ${opts.x ? "x" : ""}" ${opts.attrs || ""}><div class="s">
+  ${segs}
+  <div class="s-top"><span class="m">${mark}SUBTITLED</span><span class="n">Nº ${String(j + 1).padStart(2, "0")} · ${hm(stampT)}</span></div>
+  <div class="s-body">
+    <div>
+      <div class="han ${cjk ? "" : "lat"}" style="--fs:${fs(d.h)}">${esc(d.h)}</div>
+      ${d.py ? `<div class="py">${esc(d.py)}</div>` : ""}
+      <div class="cc">${esc(d.en || d.h)}</div>
+      <div class="tags">${(d.tags || []).map(t => `<i class="${esc(t[0])}">${esc(t[1])}</i>`).join("")}</div>
+    </div>
+    <div>
+      <div class="kind">${esc(d.k || "The meaning")}</div>
+      <p class="why">${safeWhy(d.w)}</p>
+      <div class="from">${tk}${esc(d.from || "")}</div>
+      <div class="rows"><div><span>Market cap</span><em>${esc(d.mc || usd(d.mcap))}</em></div><div><span>Volume 24h</span><em>${esc(d.v || usd(d.vol24))}</em></div><div><span>Change 24h</span><em>${pct(d.c)}</em></div></div>
+    </div>
+  </div>
+  <div class="foot"><span>CA <b>${short(d.ca)}</b></span><span>${esc(CONFIG.domain || TICK)}</span></div>
+  </div></div>`;
+}
+// the story layout stacks the two halves; css grid only splits them on the square card
+const style = document.createElement("style"); style.textContent = ".story:not(.sq) .s-body>div{display:contents}"; document.head.appendChild(style);
+
+function show(j){
+  if (!cards.length) return;
+  i = (j + cards.length) % cards.length;
+  $("card").innerHTML = card(cards[i], i, cards.length);
+  $("g1").className = "ghost g1 " + T[(i + 1) % 3];
+  $("g2").className = "ghost g2 " + T[(i + 2) % 3];
+  $("cap-n").textContent = (i + 1) + " / " + cards.length;
+  document.querySelectorAll("#deck button").forEach((b, x) => b.classList.toggle("on", x === i));
+  $("hear").hidden = !("speechSynthesis" in window) || !isCJK(cards[i].h);
+  clearTimeout(timer); timer = setTimeout(() => show(i + 1), 7000);
+}
+function renderDeck(){
+  $("deck-n").textContent = cards.length;
+  $("deck").innerHTML = cards.map((d, x) => `<button type="button" data-i="${x}"><span>${String(x + 1).padStart(2, "0")}</span><strong>${esc(d.h)}</strong>${esc(d.en || "")}<em class="${/baidu|search/i.test(d.tile || "") ? "hot" : ""}">${esc(d.tile || "")}</em></button>`).join("");
+  $("grid").innerHTML = cards.map((d, x) => `<div class="cell">${card(d, x, cards.length, { segs: false, sq: fmt === "square", attrs: `data-i="${x}" role="button" tabindex="0" aria-label="Play ${esc(d.en || d.h)}"` })}<div class="row"><b><span>${String(x + 1).padStart(2, "0")}</span>${esc(d.h)}</b><button class="btn sm" type="button" data-dl="${x}">Download</button></div></div>`).join("");
+}
+$("deck").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) show(+b.dataset.i); });
+$("grid").addEventListener("click", e => {
+  const d = e.target.closest("[data-dl]"); if (d) { save(+d.dataset.dl, d); return; }
+  const s = e.target.closest(".story[data-i]"); if (s) { show(+s.dataset.i); $("card").scrollIntoView({ behavior: "smooth", block: "center" }); }
+});
+$("fmt").addEventListener("click", e => { const b = e.target.closest("button[data-fmt]"); if (!b) return; fmt = b.dataset.fmt; $("fmt").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); renderDeck(); });
+$("tl").addEventListener("click", () => show(i - 1));
+$("tr").addEventListener("click", () => show(i + 1));
+$("play").addEventListener("click", () => { show(0); $("card").scrollIntoView({ behavior: "smooth", block: "center" }); });
+document.addEventListener("keydown", e => { if (e.target.tagName === "INPUT") return; if (e.key === "ArrowRight") show(i + 1); if (e.key === "ArrowLeft") show(i - 1); });
+
+/* hear it: the browser's own Chinese voice */
+$("hear").addEventListener("click", () => {
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(cards[i].h.replace(/[A-Za-z$]+/g, " ")); u.lang = "zh-CN"; u.rate = .8; const v = speechSynthesis.getVoices().find(x => /^zh(-|_)CN/i.test(x.lang)); if (v) u.voice = v; speechSynthesis.speak(u); } catch (e) {}
+});
+
+/* download + post */
+async function png(j, sq){
+  if (!window.htmlToImage) throw new Error("export not loaded");
+  const host = document.createElement("div");
+  host.style.cssText = "position:fixed;left:-30000px;top:0;width:540px;pointer-events:none";
+  host.innerHTML = card(cards[j], j, cards.length, { segs: false, sq, x: true, attrs: 'style="width:540px"' });
+  document.body.appendChild(host);
+  try { await document.fonts.ready; return await htmlToImage.toBlob(host.firstChild, { pixelRatio: 2, width: 540, height: sq ? 540 : 960 }); }
+  finally { host.remove(); }
+}
+const fileName = (j, sq) => `subtitled-${String(cards[j].en || "card").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}-${sq ? "1x1" : "9x16"}.png`;
+async function busy(btn, label, fn){
+  const o = btn.dataset.l || (btn.dataset.l = btn.textContent); btn.textContent = label; btn.disabled = true;
+  try { await fn(); btn.textContent = o; } catch (e) { btn.textContent = "Try again"; setTimeout(() => btn.textContent = o, 2000); }
+  finally { btn.disabled = false; }
+}
+function dl(blob, name){ const u = URL.createObjectURL(blob), a = document.createElement("a"); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); }
+function save(j, btn){ const sq = fmt === "square" && btn !== $("save"); return busy(btn, "Saving…", async () => dl(await png(j, sq), fileName(j, sq))); }
+$("save").addEventListener("click", () => save(i, $("save")));
+const postText = d => { let w = plain(d.w); if (w.length > 150) w = w.slice(0, 147).replace(/\s+\S*$/, "") + "…"; return `${d.h} = “${d.en}”. ${w} ${TICK}${CONFIG.domain ? " " + CONFIG.domain : ""}`; };
+$("post").addEventListener("click", () => busy($("post"), "Preparing…", async () => {
+  const d = cards[i], blob = await png(i, false), file = new File([blob], fileName(i, false), { type: "image/png" });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], text: postText(d) }); } catch (e) {} return; }
+  dl(blob, fileName(i, false));
+  window.open(`https://x.com/intent/post?text=${encodeURIComponent(postText(d))}`, "_blank", "noopener");
+}));
+
+/* subtitle any CA */
+$("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  const v = $("ca").value.trim(), m = $("msg"); m.hidden = false;
+  if (/\s/.test(v) && v.split(/\s+/).length >= 12) { $("ca").value = ""; m.className = "msg err"; m.textContent = "That looks like a seed phrase. Never paste it anywhere. SUBTITLED only needs a token's public contract address."; return; }
+  if (!/^0x[0-9a-fA-F]{40}$/.test(v)) { m.className = "msg err"; m.textContent = "That is not a BNB Chain contract address. It starts with 0x and has 40 more characters."; return; }
+  const j0 = cards.findIndex(d => d.ca === v.toLowerCase() && !d.pending);
+  if (j0 >= 0) { m.className = "msg"; m.textContent = "It's in today's deck."; show(j0); return; }
+  m.className = "msg"; m.textContent = "Reading the chain and China's hot list…"; $("go").disabled = true;
+  try {
+    const r = await fetch("/api/subtitle?ca=" + encodeURIComponent(v)), j = await r.json();
+    if (!r.ok || !j.card) throw new Error(j.error || "Could not subtitle this coin right now.");
+    lookedUp = j.card;
+    cards = [j.card, ...cards.filter(d => d.ca !== j.card.ca)].slice(0, 11);
+    renderDeck(); show(0);
+    m.textContent = j.card.chinese === false ? "No Chinese in this name. Here's what it is anyway." : j.card.pending ? "The AI is still reading this one. Try again in a minute for the full subtitle." : "Subtitled and stamped. It's card Nº 01 now.";
+    $("cap-who").innerHTML = "<b>Your lookup</b> · then today's deck";
+    loadReceipts();
+  } catch (err) { m.className = "msg err"; m.textContent = err.message; }
+  finally { $("go").disabled = false; }
+});
+
+/* the radar strip */
+function renderRadar(r){
+  const rows = [];
+  const seenCa = {};
+  for (const t of (r.hits || []).slice(0, 3)) { const dup = seenCa[t.hit.ca]; seenCa[t.hit.ca] = seenCa[t.hit.ca] || t.rank; if (dup) { rows.push(`<button type="button" class="r-row" data-ca="${esc(t.hit.ca)}"><span class="rk">#${t.rank}</span><span class="r-t"><b>${esc(t.word)}</b><small>${esc(t.en || "")}</small></span><span class="r-ar">→</span><span class="r-c"><b>Same coin as #${dup}</b><small>${esc(t.hit.piece ? t.hit.piece + " = " + t.hit.name : t.hit.name)}</small></span></button>`); continue; } rows.push(`<button type="button" class="r-row" data-ca="${esc(t.hit.ca)}"><span class="rk">#${t.rank}</span><span class="r-t"><b>${esc(t.word)}</b><small>${esc(t.en || "")}</small></span><span class="r-ar">→</span><span class="r-c"><b>${esc(t.hit.name)}${t.hit.symbol && t.hit.symbol !== t.hit.name ? " · $" + esc(String(t.hit.symbol).replace(/^\$/, "")) : ""}</b><small>${usd(t.hit.mcap)} · <span class="${(+t.hit.ch24 || 0) >= 0 ? "up" : "down"}">${pct(t.hit.ch24)}</span>${t.hit.copies > 1 ? ` · ${t.hit.copies} copies` : ""}</small></span></button>`); }
+  for (const t of (r.watching || []).slice(0, Math.max(1, 4 - rows.length))) rows.push(`<div class="r-row"><span class="rk">#${t.rank}</span><span class="r-t"><b>${esc(t.word)}</b><small>${esc(t.en || "")}</small></span><span class="r-ar">→</span><span class="r-c none"><b>No coin yet · watching</b></span></div>`);
+  $("r-rows").innerHTML = rows.join("") || `<p class="r-empty">No trend on Baidu's top 50 matches a live BNB coin right now. The radar checks again every ten minutes.</p>`;
+  $("r-words").innerHTML = (r.words || []).slice(0, 6).map(w => `<span><b>${esc(w.word)}</b>${esc(w.en || "")}</span>`).join("");
+  $("r-dot").className = "dot " + (r.snapshot ? "" : "live");
+  $("r-dot").textContent = (r.snapshot ? "Snapshot · " : "Live · ") + hm(r.at).slice(6);
+}
+$("r-rows").addEventListener("click", e => { const b = e.target.closest("[data-ca]"); if (!b) return; const j = cards.findIndex(d => d.ca === b.dataset.ca); if (j >= 0) { show(j); $("card").scrollIntoView({ behavior: "smooth", block: "center" }); } else { $("ca").value = b.dataset.ca; $("f").requestSubmit(); } });
+
+function renderKick(k, checked){
+  if (k && k.rank) $("kick").innerHTML = `<span>China's #${k.rank} trend today is already a BNB coin</span>${(+k.ch24 || 0) > 0 ? `<b>${pct(k.ch24)}</b>` : ""}<span class="sep">/</span><span>Can you read it?</span>`;
+  else $("kick").innerHTML = `<span>Baidu's top ${checked || 50}, checked against BNB Chain every ten minutes</span><span class="sep">/</span><span>Can you read it?</span>`;
+}
+function setStatus(live, at){ $("status").className = "dot" + (live ? " live" : ""); $("status").textContent = (live ? "Radar · Baidu + four.meme · " : "Snapshot · 14 Dec · ") + hm(at).slice(6); }
+
+/* receipts */
+async function loadReceipts(){
+  try {
+    const r = await fetch("/api/receipts"), j = await r.json();
+    if (!r.ok) throw 0;
+    $("rc-dot").className = "dot live"; $("rc-dot").textContent = `${j.count || 0} stamped`;
+    if (!j.items || !j.items.length) { $("rc-rows").innerHTML = `<p class="rc-empty"><b>The first stamps land today.</b>Every coin SUBTITLED reads gets a stamp. Paste a CA above to put one on the board.</p>`; return; }
+    $("rc-rows").innerHTML = j.items.slice(0, 15).map(x => `<a class="rc-r" href="${esc(x.url || "#")}" target="_blank" rel="noopener"><span class="nm"><b>${esc(x.name)}</b><small>${esc(x.symbol && x.symbol !== x.name ? "$" + String(x.symbol).replace(/^\$/, "") : short(x.ca))}</small></span><span class="t">${hm(x.t)}</span><span class="v r hm">${usd(x.then)}</span><span class="v r hm">${usd(x.now)}</span><span class="xx ${x.x >= 1 ? "up" : "down"}">${x.x >= 1 ? "+" : "−"}${Math.abs((x.x - 1) * 100) >= 1000 ? Math.round(Math.abs(x.x - 1) * 100).toLocaleString("en-US") : Math.abs((x.x - 1) * 100).toFixed(0)}%</span></a>`).join("");
+  } catch (e) { $("rc-dot").className = "dot"; $("rc-dot").textContent = "Offline"; $("rc-rows").innerHTML = `<p class="rc-empty"><b>Receipts are offline for a moment.</b>They come back on their own.</p>`; }
+}
+
+/* token section */
+function renderToken(){
+  document.querySelectorAll("[data-ticker]").forEach(n => n.textContent = TICK);
+  document.querySelectorAll("[data-buy]").forEach(a => { if (BUY) { a.href = BUY; a.target = "_blank"; a.rel = "noopener"; } });
+  document.querySelectorAll("[data-x]").forEach(a => { if (CONFIG.x) { a.href = CONFIG.x; a.target = "_blank"; a.rel = "noopener"; } });
+  $("specs").innerHTML = [["Ticker", TICK], ["Platform", CONFIG.platform], ["Token type", "Tax token"], ["Tax", CONFIG.tax], ["Tax split", "four.meme tax contract, on-chain"], ["Deck fund", CONFIG.deckFund ? short(CONFIG.deckFund) : "Wallet posts at launch"]].map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("");
+  if (CA) { $("ca-show").textContent = CA; $("ca-show").classList.add("has"); }
+  $("copy-ca").addEventListener("click", async () => { if (!CA) return; try { await navigator.clipboard.writeText(CA); $("copy-ca").textContent = "Copied"; setTimeout(() => $("copy-ca").textContent = "Copy", 1500); } catch (e) {} });
+  const shades = ["#2B36F0", "#100E0B", "#C2B49D", "#6E6556"];
+  $("fees").innerHTML = `<div class="rh"><b>Where the tax goes</b><span class="label">${esc(CONFIG.tax)}</span></div><div class="split">${CONFIG.fees.map((f, x) => `<i style="width:${f.pct}%;background:${shades[x % 4]}"></i>`).join("")}</div>` + CONFIG.fees.map(f => `<div class="rl"><span>${esc(f.label)}</span><em>${f.pct}%</em>${f.note ? `<small>${esc(f.note)}</small>` : ""}</div>`).join("") + `<div class="rl"><span>The Deck fund</span><em>daily</em><small>Each day the Deck fund buys the deck's #1 card from the project wallet and holds it in a public wallet you can check.</small></div>`;
+}
+
+/* boot: show the snapshot at once, then swap in the live deck */
+renderDeck(); show(0); renderRadar(SNAP_RADAR); renderKick(SNAP.kick); setStatus(false, SNAP.at); renderToken();
+fetch("/api/deck").then(r => r.ok ? r.json() : Promise.reject()).then(j => {
+  if (!j.cards || j.cards.length < 3) throw 0;
+  DECK = j; cards = lookedUp ? [lookedUp, ...j.cards.filter(d => d.ca !== lookedUp.ca)] : j.cards;
+  renderDeck(); show(0); renderKick(j.kick); setStatus(true, j.at);
+}).catch(() => {});
+fetch("/api/radar").then(r => r.ok ? r.json() : Promise.reject()).then(j => { renderRadar(j); if (!DECK.snapshot) return; renderKick(j.hits && j.hits[0] ? { rank: j.hits[0].rank, ch24: j.hits[0].hit.ch24 } : null, j.checked); }).catch(() => {});
+loadReceipts();
+const ca0 = new URLSearchParams(location.search).get("ca"); if (ca0) { $("ca").value = ca0; $("f").requestSubmit(); }
+}
+</script>
+</body>
+</html>
